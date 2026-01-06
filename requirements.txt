@@ -1,0 +1,33 @@
+# Core dependencies
+pvporcupine==3.0.0
+pyaudio==0.2.13
+
+# Offline Speech Recognition (no internet needed!)
+vosk==0.3.44
+
+# Audio processing
+numpy==1.24.3
+scipy==1.11.4
+webrtcvad==2.0.10
+
+# Text-to-Speech: Using macOS 'say' command (no package needed!)
+# Uncomment below if you want to use pyttsx3 instead:
+# pyttsx3==2.90
+# pyobjc==10.1  # Required for pyttsx3 on macOS
+
+# HTTP client for Ollama
+requests==2.31.0
+
+# Configuration & utilities
+pyyaml==6.0.1
+
+# Display (OLED - optional)
+adafruit-circuitpython-ssd1306==2.12.15
+pillow==10.1.0
+
+# Optional: Claude API for online fallback
+# anthropic==0.18.1
+
+# map
+geopy==2.4.1
+overpy==0.7

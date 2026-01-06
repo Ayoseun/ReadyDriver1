@@ -1,0 +1,69 @@
+# API Keys
+api_keys:
+  picovoice: "39UVFdYYej9qB5qCHfQV4TN9WU3RNE7OaODuWUPUuoYJFtzleVtVeg==" # Get from https://console.picovoice.ai/
+  anthropic: "" # Leave blank for offline mode (or add if you want online fallback)
+
+# Wake Word Settings
+wake_word:
+  keyword: "jarvis" # Options: jarvis, alexa, hey google, ok google, hey siri, picovoice, bumblebee
+  sensitivity: 0.5 # 0.0 to 1.0 (higher = more sensitive, more false positives)
+
+# Speech Recognition - OFFLINE with Vosk
+speech_recognition:
+  model: "small" # Kept for compatibility (Vosk uses models/vosk-model-small-en-us-0.15)
+  language: "en" # Language code (en, es, fr, etc.)
+  listen_duration: 5 # Seconds to listen after wake word
+
+# Text-to-Speech - OFFLINE with pyttsx3
+text_to_speech:
+  engine: "pyttsx3" # pyttsx3 = offline (uses Mac voices), gtts = online
+  language: "en"
+  rate: 200 # Words per minute (150-200 is comfortable)
+
+# AI Brain Settings - OFFLINE with Ollama
+ai:
+  use_offline: true # true = Ollama (offline), false = Claude (online)
+  model:
+    "qwen2.5:0.5b" # Ollama models:  phi3:mini, llama3.2:3b, llama3.2:1b, mistral, qwen2.5:0.5b
+    # Claude models: claude-sonnet-4-20250514
+  max_tokens: 50 # Keep responses short for driving
+  temperature: 0.8
+  conversation_history_limit: 10 # Keep last N messages
+
+# Context Settings
+context:
+  speed_threshold_highway: 80 # km/h - use very brief responses above this
+  speed_threshold_city: 50 # km/h - use brief responses above this
+  default_driver_name: "Driver" # Used if name not set
+
+# Logging
+logging:
+  level: "DEBUG" # INFO, WARNING, ERROR
+  file: "readyDriver1.log"
+  console: true
+
+# Audio Device (leave null for default)
+audio:
+  input_device_index: 0 # Set specific mic index if needed
+  output_device_index: 1 # Set specific speaker index if needed
+
+# Display Settings
+display:
+  type: "terminal" # Options: terminal, oled
+  width: 128 # Display width in pixels
+  height: 64 # Display height in pixels (32 or 64 for OLED)
+  i2c_address: 0x3C # OLED I2C address (usually 0x3C or 0x3D)
+  auto_refresh: true # Auto-refresh display
+  refresh_rate: 10 # Refresh rate in Hz
+
+# Uncomment below for hardware OLED display:
+# display:
+#   type: "oled"
+#   width: 128
+#   height: 64      # or 32 for smaller displays
+#   i2c_address: 0x3C
+
+# P2P Network Settings
+p2p:
+  port: 5454 # Changed from 5353
+  multicast_group: "224.0.0.251"
